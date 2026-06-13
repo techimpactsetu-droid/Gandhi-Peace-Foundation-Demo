@@ -1,26 +1,132 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #F9F7F2;
+  --foreground: #1D2D24;
+  --card: #FFFFFF;
+  --card-foreground: #1D2D24;
+  --popover: #FFFFFF;
+  --popover-foreground: #1D2D24;
+  --primary: #2D6A4F;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1D2D24;
+  --secondary-foreground: #FFFFFF;
+  --muted: #E2E4DC;
+  --muted-foreground: #5C6A61;
+  --accent: #E07A5F;
+  --accent-foreground: #FFFFFF;
+  --destructive: #D32F2F;
+  --destructive-foreground: #FFFFFF;
+  --border: #CFD4CC;
+  --input: #CFD4CC;
+  --ring: #2D6A4F;
+  --chart-1: #2D6A4F;
+  --chart-2: #E07A5F;
+  --chart-3: #1D2D24;
+  --chart-4: #81B29A;
+  --chart-5: #E2E4DC;
+  --radius: 0.625rem;
+  --sidebar: #F9F7F2;
+  --sidebar-foreground: #1D2D24;
+  --sidebar-primary: #2D6A4F;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E07A5F;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #CFD4CC;
+  --sidebar-ring: #2D6A4F;
+}
+
+.dark {
+  --background: #1D2D24;
+  --foreground: #F9F7F2;
+  --card: #283B30;
+  --card-foreground: #F9F7F2;
+  --popover: #283B30;
+  --popover-foreground: #F9F7F2;
+  --primary: #81B29A;
+  --primary-foreground: #1D2D24;
+  --secondary: #F9F7F2;
+  --secondary-foreground: #1D2D24;
+  --muted: #3D4A41;
+  --muted-foreground: #A4B0A7;
+  --accent: #E07A5F;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #3D4A41;
+  --input: #3D4A41;
+  --ring: #81B29A;
+  --chart-1: #81B29A;
+  --chart-2: #E07A5F;
+  --chart-3: #F9F7F2;
+  --chart-4: #2D6A4F;
+  --chart-5: #3D4A41;
+  --sidebar: #1D2D24;
+  --sidebar-foreground: #F9F7F2;
+  --sidebar-primary: #81B29A;
+  --sidebar-primary-foreground: #1D2D24;
+  --sidebar-accent: #E07A5F;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #3D4A41;
+  --sidebar-ring: #81B29A;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
